@@ -2,18 +2,9 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, Maximize2 } from "lucide-react";
-import type { Slide, SlideBlock } from "@/types/slide";
+import type { Slide } from "@/types/slide";
 import { SlideVisual } from "./SlideVisual";
 import styles from "./Presentation.module.scss";
-
-function Block({ block }: { block: SlideBlock }) {
-  switch (block.type) {
-    case "paragraph": return <p className={styles.paragraph}>{block.text}</p>;
-    case "equation": return <div className={styles.equation}><strong>{block.expression}</strong>{block.explanation && <p>{block.explanation}</p>}</div>;
-    case "list": return <ul className={styles.list}>{block.items.map((item) => <li key={item}>{item}</li>)}</ul>;
-    case "callout": return <aside className={styles.callout}><span>{block.title}</span><p>{block.text}</p></aside>;
-  }
-}
 
 export function Presentation({ slides }: { slides: Slide[] }) {
   const [active, setActive] = useState(0);
@@ -26,6 +17,7 @@ export function Presentation({ slides }: { slides: Slide[] }) {
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
+      if (event.target instanceof HTMLInputElement || event.target instanceof HTMLButtonElement) return;
       if (event.key === "ArrowRight" || event.key === " ") { event.preventDefault(); go(1); }
       if (event.key === "ArrowLeft") { event.preventDefault(); go(-1); }
       if (event.key === "Home") setActive(0);
@@ -39,28 +31,40 @@ export function Presentation({ slides }: { slides: Slide[] }) {
   if (!current) return null;
 
   return (
-    <main className={`${styles.presentation} ${fullscreen ? styles.fullscreen : ""}`}>
+    <main className={`${styles.presentation} ${fullscreen ? styles.fullscreen : ""} ${current.visual === "intro" ? styles.introStage : ""}`}>
       <header className={styles.topbar}>
         <a className={styles.brand} href="/" aria-label="Akira Matemática"><span className={styles.brandMark}>A.</span><span>AKIRA<span className={styles.brandLight}> / MAT</span></span></a>
         <div className={styles.topMeta}><span>ÁREA DE ESTUDO</span><b>MATEMÁTICA · ÁLGEBRA LINEAR</b></div>
         <button className={styles.iconButton} onClick={() => setFullscreen((value) => !value)} aria-label="Alternar tela cheia"><Maximize2 size={17} /></button>
       </header>
 
-      <section className={styles.stage} aria-live="polite">
-        <div className={styles.copy}>
-          <div className={styles.eyebrow}><span />{current.eyebrow}</div>
-          <h1>{current.title.split("\n").map((line, index) => <span key={index}>{line}</span>)}</h1>
-          {current.subtitle && <p className={styles.subtitle}>{current.subtitle}</p>}
-          <div className={styles.blocks}>{current.blocks.map((block, index) => <Block block={block} key={index} />)}</div>
-        </div>
-        <div className={styles.art}><SlideVisual kind={current.visual} /></div>
-      </section>
+      {current.visual === "intro" ? (
+        <section className={styles.intro}>
+          <span className={styles.introPill}>{current.eyebrow}</span>
+          <h1>Desvendando a <em>Álgebra Linear</em></h1>
+          <p>{current.subtitle}</p>
+          <button className={styles.startButton} onClick={() => go(1)}>Iniciar Apresentação <ArrowRight size={17} /></button>
+        </section>
+      ) : (
+        <section className={styles.chapter}>
+          <div className={styles.chapterHeading}>
+            <div><span className={styles.eyebrow}>{current.eyebrow}</span><h1>{current.title}</h1></div>
+            {current.section && <span className={styles.sectionTag}>{current.section}</span>}
+          </div>
+          <div className={styles.chapterBody}>
+            <div className={styles.copy}>
+              <span className={styles.contentLabel}>CONTEÚDO</span>
+              <p className={styles.subtitle}>{current.subtitle}</p>
+              {current.question && <aside className={styles.callout}><span>PERGUNTA CENTRAL</span><p>“{current.question}”</p></aside>}
+            </div>
+            <div className={styles.art}><SlideVisual kind={current.visual} /></div>
+          </div>
+        </section>
+      )}
 
       <footer className={styles.controls}>
-        <div className={styles.counter}><strong>{String(active + 1).padStart(2, "0")}</strong><span>/ {String(slides.length).padStart(2, "0")}</span></div>
-        <div className={styles.progress} aria-label={`Slide ${active + 1} de ${slides.length}`}>
-          <div style={{ width: `${((active + 1) / slides.length) * 100}%` }} />
-        </div>
+        <div className={styles.counter}><strong>{String(active + 1).padStart(2, "0")}</strong><span> / {String(slides.length).padStart(2, "0")}</span></div>
+        <div className={styles.progress} aria-label={`Slide ${active + 1} de ${slides.length}`}><div style={{ width: `${((active + 1) / slides.length) * 100}%` }} /></div>
         <div className={styles.navigation}>
           <button onClick={() => go(-1)} disabled={active === 0} aria-label="Slide anterior"><ArrowLeft size={18} /></button>
           <button onClick={() => go(1)} disabled={active === slides.length - 1} aria-label="Próximo slide"><ArrowRight size={18} /></button>
