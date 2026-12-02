@@ -49,7 +49,7 @@ export function Presentation({ slides }: { slides: Slide[] }) {
       <section className={styles.stage} aria-live="polite">
         <div className={styles.copy}>
           <div className={styles.eyebrow}><span />{current.eyebrow}</div>
-          <h1>{current.title.split("\\n").map((line, index) => <span key={index}>{line}</span>)}</h1>
+          <h1>{current.title.split("\n").map((line, index) => <span key={index}>{line}</span>)}</h1>
           {current.subtitle && <p className={styles.subtitle}>{current.subtitle}</p>}
           <div className={styles.blocks}>{current.blocks.map((block, index) => <Block block={block} key={index} />)}</div>
         </div>
