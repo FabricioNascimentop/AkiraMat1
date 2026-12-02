@@ -46,7 +46,6 @@ export function Presentation({ slides }: { slides: Slide[] }) {
   if (!current) return null;
 
   const isIntro = current.visual === "intro";
-  const isGaussian = current.visual === "gaussian";
 
   return (
     <main
@@ -99,22 +98,7 @@ export function Presentation({ slides }: { slides: Slide[] }) {
             )}
           </div>
 
-          <div
-            className={`${styles.chapterBody} ${isGaussian ? styles.gaussianBody : ""}`}
-          >
-            {!isGaussian && (
-              <div className={styles.copy}>
-                <span className={styles.contentLabel}>CONTEÚDO</span>
-                {/* TEXTO DO SLIDE: edite subtitle/question em src/data/slides.ts. */}
-                <p className={styles.subtitle}>{current.subtitle}</p>
-                {current.question && (
-                  <aside className={styles.callout}>
-                    <span>PERGUNTA CENTRAL</span>
-                    <p>“{current.question}”</p>
-                  </aside>
-                )}
-              </div>
-            )}
+          <div className={`${styles.chapterBody} ${current.visual === "gaussian" ? styles.gaussianBody : ""}`}>
             <div className={styles.art}>
               <SlideVisual kind={current.visual} />
             </div>

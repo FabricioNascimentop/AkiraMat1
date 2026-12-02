@@ -21,7 +21,7 @@
 .sectionTag { padding: 5px 12px; border-radius: 20px; color: #c2ccdc; background: #202b40; font: 12px monospace; white-space: nowrap; }
 
 /* Layout padrão: um terço para o texto e dois terços para o recurso visual. */
-.chapterBody { display: grid; grid-template-columns: minmax(230px, 1fr) minmax(0, 2fr); align-items: center; gap: clamp(24px,4vw,48px); padding-top: 24px; }
+.chapterBody { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: clamp(24px,4vw,48px); padding-top: 24px; }
 .copy { min-width: 0; max-width: 430px; }
 .subtitle { margin: 9px 0 0; color: #c6cede; font-size: 15px; line-height: 1.6; }
 .callout { margin-top: 18px; padding: 15px 16px; border-left: 3px solid #42bce9; border-radius: 0 10px 10px 0; background: #132039; }

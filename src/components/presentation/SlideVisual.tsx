@@ -8,33 +8,38 @@ type Props = { kind: VisualKind };
 type Matrix = number[][];
 
 function randomMatrix(): Matrix {
-  return Array.from({ length: 2 }, () =>
-    Array.from({ length: 2 }, () => Math.floor(Math.random() * 9) + 1),
+  return Array.from({ length: 3 }, () =>
+    Array.from({ length: 3 }, () => Math.floor(Math.random() * 9) + 1),
   );
 }
 
 function MatrixGrid({
   values,
   symbolic = false,
+  tone = "neutral",
+  highlightRow,
+  highlightColumn,
+  highlightCell,
 }: {
   values: Matrix;
   symbolic?: boolean;
+  tone?: "neutral" | "matrixA" | "matrixB" | "result";
+  highlightRow?: number;
+  highlightColumn?: number;
+  highlightCell?: [number, number];
 }) {
   return (
     <div className={styles.matrixGrid}>
       {values.map((row, i) =>
-        row.map((value, j) => (
-          <span key={`${i}-${j}`}>
-            {symbolic ? (
-              <>
-                <i>a</i>
-                <sub>{i + 1}{j + 1}</sub>
-              </>
-            ) : (
-              value
-            )}
-          </span>
-        )),
+        row.map((value, j) => {
+          const highlighted = i === highlightRow || j === highlightColumn ||
+            (highlightCell?.[0] === i && highlightCell?.[1] === j);
+          return (
+            <span key={`${i}-${j}`} className={`${styles[tone]} ${highlighted ? styles.matrixHighlighted : ""}`}>
+              {symbolic ? <><i>a</i><sub>{i + 1}{j + 1}</sub></> : value}
+            </span>
+          );
+        }),
       )}
     </div>
   );
@@ -97,8 +102,8 @@ export function SlideVisual({ kind }: Props) {
   const [rows, setRows] = useState(5);
   const [cols, setCols] = useState(5);
   const [symbolic, setSymbolic] = useState(true);
-  const [a, setA] = useState<Matrix>([[1, 3], [2, 4]]);
-  const [b, setB] = useState<Matrix>([[5, 6], [7, 8]]);
+  const [a, setA] = useState<Matrix>([[1, 3, 2], [2, 4, 1], [3, 1, 2]]);
+  const [b, setB] = useState<Matrix>([[5, 6, 1], [7, 8, 2], [4, 3, 9]]);
   const [matrixMode, setMatrixMode] = useState(false);
   const [step, setStep] = useState(0);
   const [selectedCell, setSelectedCell] = useState<[number, number]>([0, 0]);
@@ -119,8 +124,8 @@ export function SlideVisual({ kind }: Props) {
     [a, b],
   );
   const [selectedRow, selectedColumn] = selectedCell;
-  const selectedCalculation = a[selectedRow][0] * b[0][selectedColumn] +
-    a[selectedRow][1] * b[1][selectedColumn];
+  const selectedTerms = a[selectedRow].map((value, index) => ({ left: value, right: b[index][selectedColumn] }));
+  const selectedCalculation = selectedTerms.reduce((total, term) => total + term.left * term.right, 0);
 
   if (kind === "intro") return null;
 
@@ -156,18 +161,15 @@ export function SlideVisual({ kind }: Props) {
   if (kind === "addition") {
     return (
       <div className={styles.panel}>
-        <h3>Simulador de soma de matrizes 2 × 2</h3>
-        <div className={styles.sumLayout}>
-          <div className={styles.matrixBox}><small>Matriz A</small><MatrixGrid values={a} /></div>
-          <b className={styles.operator}>+</b>
-          <div className={styles.matrixBox}><small>Matriz B</small><MatrixGrid values={b} /></div>
+        <h3>Operação entre matrizes · 3 × 3</h3>
+        <div className={styles.matrixOperation}>
+          <div className={styles.matrixBox}><small>MATRIZ A · 3 × 3</small><MatrixGrid values={a} tone="matrixA" /></div>
+          <b className={styles.operator}>×</b>
+          <div className={styles.matrixBox}><small>MATRIZ B · 3 × 3</small><MatrixGrid values={b} tone="matrixB" /></div>
           <b className={styles.operator}>=</b>
-          <div className={styles.matrixBox}><small>Resultado A + B</small><MatrixGrid values={sum} /></div>
+          <div className={styles.matrixBox}><small>RESULTADO A × B</small><MatrixGrid values={product} tone="result" /></div>
         </div>
-        <button className={styles.action} onClick={() => { setA(randomMatrix()); setB(randomMatrix()); }}>
-          Sortear valores de A e B
-        </button>
-        <p className={styles.result}>Cada elemento é somado à posição correspondente.</p>
+        <button className={styles.action} onClick={() => { setA(randomMatrix()); setB(randomMatrix()); }}>Gerar novas matrizes</button>
       </div>
     );
   }
@@ -175,24 +177,19 @@ export function SlideVisual({ kind }: Props) {
   if (kind === "multiplication") {
     return (
       <div className={styles.panel}>
-        <h3>Produto matricial: A × B</h3>
-        <div className={styles.sumLayout}>
-          <div className={styles.matrixBox}><small>Matriz A · 2 × 2</small><MatrixGrid values={a} /></div>
+        <h3>Multiplicação de matrizes · 3 × 3</h3>
+        <div className={styles.matrixOperation}>
+          <div className={styles.matrixBox}><small>MATRIZ A · LINHA DESTACADA</small><MatrixGrid values={a} tone="matrixA" highlightRow={selectedRow} /></div>
           <b className={styles.operator}>×</b>
-          <div className={styles.matrixBox}><small>Matriz B · 2 × 2</small><MatrixGrid values={b} /></div>
+          <div className={styles.matrixBox}><small>MATRIZ B · COLUNA DESTACADA</small><MatrixGrid values={b} tone="matrixB" highlightColumn={selectedColumn} /></div>
           <b className={styles.operator}>=</b>
-          <div className={styles.matrixBox}><small>Produto A × B</small><MatrixGrid values={product} /></div>
+          <div className={styles.matrixBox}><small>PRODUTO A × B</small><MatrixGrid values={product} tone="result" highlightCell={selectedCell} /></div>
         </div>
         <div className={styles.cellPicker}>
-          <span>Escolha uma posição do resultado:</span>
+          <span>Selecione um elemento do resultado:</span>
           <div>
             {product.map((row, i) => row.map((value, j) => (
-              <button
-                key={`${i}-${j}`}
-                className={selectedRow === i && selectedColumn === j ? styles.selectedCell : ""}
-                onClick={() => setSelectedCell([i, j])}
-                aria-pressed={selectedRow === i && selectedColumn === j}
-              >
+              <button key={`${i}-${j}`} className={selectedRow === i && selectedColumn === j ? styles.selectedCell : ""} onClick={() => setSelectedCell([i, j])} aria-pressed={selectedRow === i && selectedColumn === j}>
                 c{i + 1}{j + 1} = {value}
               </button>
             )))}
@@ -200,19 +197,21 @@ export function SlideVisual({ kind }: Props) {
         </div>
         <div className={styles.calculation}>
           <small>CÁLCULO DO ELEMENTO c{selectedRow + 1}{selectedColumn + 1}</small>
-          <strong>
-            ({a[selectedRow][0]} × {b[0][selectedColumn]}) + ({a[selectedRow][1]} × {b[1][selectedColumn]}) = {selectedCalculation}
+          <strong className={styles.calculationTerms}>
+            {selectedTerms.map((term, index) => (
+              <span key={index}>
+                {index > 0 && <i> + </i>}
+                <b className={styles.factorA}>{term.left}</b><i> × </i><b className={styles.factorB}>{term.right}</b>
+              </span>
+            ))}
+            <i> = </i><b className={styles.factorResult}>{selectedCalculation}</b>
           </strong>
-          <p>Linha {selectedRow + 1} de A · coluna {selectedColumn + 1} de B</p>
+          <p><span className={styles.factorA}>Linha {selectedRow + 1} de A</span> · <span className={styles.factorB}>coluna {selectedColumn + 1} de B</span></p>
         </div>
-        <button className={styles.action} onClick={() => { setA(randomMatrix()); setB(randomMatrix()); setSelectedCell([0, 0]); }}>
-          Gerar outras matrizes
-        </button>
-        <p className={styles.stepNote}>A ordem importa: em geral, A × B é diferente de B × A.</p>
+        <button className={styles.action} onClick={() => { setA(randomMatrix()); setB(randomMatrix()); setSelectedCell([0, 0]); }}>Gerar outras matrizes</button>
       </div>
     );
   }
-
   if (kind === "systems") {
     return (
       <div className={styles.panel}>

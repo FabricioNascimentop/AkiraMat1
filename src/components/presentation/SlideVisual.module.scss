@@ -116,3 +116,29 @@
 @media (prefers-reduced-motion: reduce) {
   .action { transition: none; }
 }
+
+
+/* Matrizes 3 × 3: paleta neon com cores próprias para cada origem. */
+.matrixOperation { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: clamp(7px,1.4vw,18px); }
+.matrixOperation .matrixBox { width: 100%; padding: clamp(8px,1.2vw,14px); }
+.matrixOperation .matrixGrid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; }
+.matrixOperation .matrixGrid span { min-width: 0; min-height: clamp(35px,4vw,52px); font-size: clamp(13px,1.5vw,18px); background: #0b1427; border: 1px solid #26364d; }
+.matrixOperation .matrixBox small { min-height: 25px; color: #d2def1; font-size: 9px; letter-spacing: .05em; }
+.matrixA { color: #20f6ff !important; text-shadow: 0 0 9px rgba(32,246,255,.65); border-color: rgba(32,246,255,.4) !important; }
+.matrixB { color: #ff4df0 !important; text-shadow: 0 0 9px rgba(255,77,240,.6); border-color: rgba(255,77,240,.4) !important; }
+.result { color: #a6ff35 !important; text-shadow: 0 0 9px rgba(166,255,53,.6); border-color: rgba(166,255,53,.4) !important; }
+.matrixHighlighted { background: #26364b !important; box-shadow: inset 0 0 0 1px currentColor, 0 0 12px currentColor; filter: brightness(1.35); }
+.cellPicker .selectedCell { border-color: #a6ff35; background: #23351b; color: #c4ff77; box-shadow: 0 0 10px rgba(166,255,53,.2); }
+.calculationTerms { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px; }
+.calculationTerms > span { white-space: nowrap; }
+.calculationTerms i { color: #d9e4f2; font-style: normal; }
+.calculationTerms .factorA { color: #20f6ff; text-shadow: 0 0 8px rgba(32,246,255,.55); }
+.calculationTerms .factorB { color: #ff4df0; text-shadow: 0 0 8px rgba(255,77,240,.5); }
+.calculationTerms .factorResult { color: #a6ff35; text-shadow: 0 0 8px rgba(166,255,53,.55); }
+.calculation p .factorA { color: #20f6ff; }
+.calculation p .factorB { color: #ff4df0; }
+@media (max-width: 700px) {
+  .matrixOperation { grid-template-columns: minmax(0,1fr); }
+  .matrixOperation > .operator { text-align: center; }
+  .matrixOperation .matrixBox { max-width: 360px; margin: 0 auto; }
+}
