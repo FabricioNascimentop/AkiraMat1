@@ -39,3 +39,7 @@
 .panel > .result strong { color: #4cc99e; }
 @media (max-width: 520px) { .panel { padding: 16px; } .sumLayout { flex-wrap: wrap; justify-content: center; } .operator { padding: 0 2px; } .matrixBox { flex: 1 1 25%; } .rangeRow { gap: 12px; } }
 @media (prefers-reduced-motion: reduce) { .action { transition: none; } }
+.matrixExample { display: grid; justify-items: center; gap: 8px; margin-top: 15px; padding-top: 13px; border-top: 1px solid #202d42; }
+.matrixExample small { color: #91a0b8; font-size: 10px; }
+.matrixExample div { display: grid; grid-template-columns: repeat(3, 34px); gap: 4px; }
+.matrixExample span { display: grid; place-items: center; height: 29px; border: 1px solid #34435b; border-radius: 4px; background: #111a2b; color: #54b9e9; font: 12px monospace; }
