@@ -1,26 +1,41 @@
-.visual {
-  position: relative; display: grid; place-items: center; min-height: 340px; height: 100%;
-  overflow: hidden; border: 1px solid rgba(163, 255, 210, .14); border-radius: 24px;
-  background: radial-gradient(circle at 50% 45%, rgba(91, 224, 164, .12), transparent 58%), #101916;
-  color: #a3ffd2;
-}
-.visualLabel { position: absolute; bottom: 22px; left: 24px; color: #668477; font: 10px/1 monospace; letter-spacing: .18em; }
-.visual svg { width: min(100%, 440px); overflow: visible; }
-.visual svg path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.axis { stroke: #385449; stroke-width: 1.5; }
-.vector { stroke: #a3ffd2; stroke-width: 3; }
-.vector + path { stroke: #668477; }
-.dash { stroke: #668477; stroke-dasharray: 5 7; stroke-width: 1.5; }
-.visual svg marker path { fill: #a3ffd2; stroke: none; }
-.visual svg circle { fill: #a3ffd2; }
-.visual svg text { fill: #a3ffd2; font: 16px monospace; }
-.matrixArt { display: flex; align-items: center; gap: 18px; font: 100px/1 Georgia, serif; color: #a3ffd2; }
-.matrixArt div { display: grid; grid-template-columns: repeat(2, 70px); gap: 20px; font: 42px/1 monospace; text-align: center; }
-.matrixArt b { font-weight: 400; }
-.systemArt { display: grid; gap: 18px; color: #c7ffe3; font: clamp(20px, 3vw, 32px)/1.2 monospace; }
-.systemArt i { position: absolute; width: 170px; height: 1px; background: #a3ffd2; opacity: .3; transform: rotate(25deg); }
-.systemArt i:last-child { transform: rotate(-25deg); }
-.orbit, .orbitTwo { position: absolute; width: 260px; height: 260px; border: 1px solid rgba(163,255,210,.45); border-radius: 50%; transform: rotate(-35deg) scaleY(.55); }
-.orbitTwo { width: 360px; height: 360px; transform: rotate(55deg) scaleY(.55); border-color: rgba(163,255,210,.2); }
-.core { width: 78px; height: 78px; border-radius: 50%; background: #a3ffd2; box-shadow: 0 0 70px rgba(163,255,210,.5); }
-.dot { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: #d8ffeb; transform: translate(130px,-55px); }
+.panel { padding: 22px; border: 1px solid #202a3d; border-radius: 13px; background: #080e20; color: #dce4f1; }
+.panel h3 { margin: 0 0 18px; color: #dce4f1; font-size: 14px; font-weight: 650; }
+.rangeRow { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.rangeRow label, .demandLabel { display: grid; gap: 9px; color: #9ba9bf; font-size: 12px; }
+.rangeRow b, .demandLabel b { color: #b56af3; }
+.rangeRow input, .demandLabel input { width: 100%; accent-color: #40b9e8; cursor: pointer; }
+.rangeRow label:nth-child(2) input { accent-color: #a44be9; }
+.result { margin-top: 17px; padding: 11px 13px; border: 1px solid #202d42; border-radius: 4px; background: #111a2d; color: #4cc99e; text-align: center; font: 13px monospace; }
+.dimensionGrid { display: grid; gap: 9px; margin: 22px 0 16px; }
+.dimensionGrid span { display: grid; place-items: center; min-height: 34px; border: 1px solid #34435b; border-radius: 4px; background: #111a2b; color: #54b9e9; font: 11px monospace; }
+.dimensionGrid i, .matrixGrid i { font-style: normal; }
+.dimensionGrid sub, .matrixGrid sub { font-size: 8px; }
+.action, .secondary { width: 100%; min-height: 39px; border: 0; border-radius: 5px; color: #eef4fc; background: #202c40; font-size: 12px; font-weight: 650; cursor: pointer; }
+.action:hover { background: #2c3c56; }
+.sumLayout { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.matrixBox { min-width: 0; padding: 9px; border: 1px solid #26334a; border-radius: 5px; background: #111a2c; }
+.matrixBox small { display: block; margin-bottom: 8px; color: #94a5bf; text-align: center; font-size: 10px; }
+.matrixGrid { display: grid; grid-template-columns: repeat(2,minmax(24px,1fr)); gap: 4px; }
+.matrixGrid span { display: grid; place-items: center; min-width: 26px; min-height: 28px; border-radius: 4px; background: #202c40; color: #53bde9; font: 12px monospace; }
+.matrixBox:nth-of-type(2) .matrixGrid span { color: #b16aee; }
+.matrixBox:nth-of-type(3) .matrixGrid span { color: #4bc99e; }
+.operator { color: #b7c4d8; font-size: 17px; }
+.sumLayout + .action { margin-top: 17px; }
+.panel > .result { margin-top: 15px; }
+.equationBox { display: grid; place-items: center; min-height: 112px; padding: 18px; border: 1px solid #202d42; border-radius: 4px; background: #111a2d; text-align: center; }
+.equationBox p { margin: 5px 0; color: #d8e2f1; font: 15px monospace; }
+.equationBox small { margin-top: 10px; color: #8291aa; font: 10px monospace; }
+.panel > .action { margin-top: 16px; background: #5144e7; }
+.matrixNotation { display: grid; grid-template-columns: repeat(3,auto); gap: 5px 20px; color: #62bde9; font: 16px monospace; }
+.stepMeta { margin-bottom: 13px; color: #45bce8; font: 10px monospace; letter-spacing: .08em; }
+.stepsEquations { min-height: 155px; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 18px; border: 1px solid #26334a; border-radius: 5px; background: #111a2d; }
+.stepsEquations p { margin: 0; color: #dce5f3; text-align: center; font: 15px monospace; }
+.stepNote { margin: 13px 0 0; color: #8f9db4; font-size: 11px; line-height: 1.5; text-align: center; }
+.stepActions { display: flex; gap: 9px; margin-top: 15px; }
+.stepActions .action { flex: 1; margin: 0; }
+.secondary { width: auto; padding: 0 14px; border: 1px solid #2c3a50; background: transparent; }
+.demandLabel { text-align: center; }
+.demandLabel b { color: #45c99b; }
+.panel > .result strong { color: #4cc99e; }
+@media (max-width: 520px) { .panel { padding: 16px; } .sumLayout { flex-wrap: wrap; justify-content: center; } .operator { padding: 0 2px; } .matrixBox { flex: 1 1 25%; } .rangeRow { gap: 12px; } }
+@media (prefers-reduced-motion: reduce) { .action { transition: none; } }
