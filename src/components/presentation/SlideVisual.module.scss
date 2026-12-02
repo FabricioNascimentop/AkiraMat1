@@ -142,3 +142,45 @@
   .matrixOperation > .operator { text-align: center; }
   .matrixOperation .matrixBox { max-width: 360px; margin: 0 auto; }
 }
+
+
+/* Sistemas lineares 3 × 3: equações, forma matricial e matriz aumentada sincronizadas. */
+.systemEquations, .systemMatrixBlock, .systemAugmented { display: grid; justify-items: center; gap: 11px; margin-bottom: 14px; padding: 13px; border: 1px solid #26344b; border-radius: 6px; background: #101a2d; }
+.systemEquations p { margin: 0; color: #e0e8f4; font: 14px monospace; }
+.systemMatrixEquation { display: flex; align-items: center; justify-content: center; gap: clamp(9px,2vw,22px); }
+.systemMatrix, .systemVector { display: grid; gap: 4px; }
+.systemMatrix { grid-template-columns: repeat(3,38px); }
+.systemVector { grid-template-columns: 38px; }
+.systemMatrix span, .systemVector span { display: grid; place-items: center; min-height: 31px; border: 1px solid #34435b; border-radius: 4px; background: #111a2b; color: #67c8ed; font: 12px monospace; }
+.systemVector span { color: #b88af0; }
+.systemMatrixEquation > b { color: #b8c6d9; font: 16px monospace; }
+.systemAugmented { margin-bottom: 0; }
+.systemAugmented .augmentedMatrix > div { grid-template-columns: repeat(3,38px) 48px; }
+.systemAugmented + .action { margin-top: 14px; }
+.secondary:disabled, .stepActions .action:disabled { opacity: .3; cursor: not-allowed; }
+
+/* Leontief: leitura visual dos três termos da identidade X = AX + D. */
+.leontiefEquation { display: grid; gap: 12px; margin-top: 14px; padding: 14px; border: 1px solid #2b4058; border-radius: 6px; background: #101c30; }
+.leontiefEquationFlow { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: 9px; }
+.equationTerm { display: grid; gap: 7px; min-width: 0; padding: 11px 7px; border: 1px solid #2d4058; border-radius: 5px; background: #142238; text-align: center; }
+.equationTerm small { color: #92a5bf; font-size: 9px; line-height: 1.4; }
+.equationTerm strong { color: #70d6ae; font: 14px monospace; overflow-wrap: anywhere; }
+.equationTerm:nth-of-type(2) strong { color: #65c9f0; }
+.equationTerm:nth-of-type(3) strong { color: #d59af4; }
+.leontiefEquationFlow > b { color: #dce6f4; font: 18px monospace; }
+.leontiefVectorEquation { display: flex; justify-content: center; align-items: center; gap: 13px; color: #e5edf7; font: 700 16px monospace; }
+.leontiefVectorEquation span:first-child { color: #70d6ae; }
+.leontiefVectorEquation span:nth-of-type(2) { color: #65c9f0; }
+.leontiefVectorEquation span:last-child { color: #d59af4; }
+.leontiefInverse { color: #91a2ba; text-align: center; font-size: 10px; }
+@media (max-width: 700px) {
+  .leontiefEquationFlow { grid-template-columns: 1fr; }
+  .leontiefEquationFlow > b { text-align: center; }
+}
+@media (max-width: 520px) {
+  .systemMatrix { grid-template-columns: repeat(3,31px); }
+  .systemVector { grid-template-columns: 31px; }
+  .systemMatrix span, .systemVector span { min-height: 28px; }
+  .systemMatrixEquation { gap: 7px; }
+  .systemAugmented .augmentedMatrix > div { grid-template-columns: repeat(3,30px) 40px; }
+}

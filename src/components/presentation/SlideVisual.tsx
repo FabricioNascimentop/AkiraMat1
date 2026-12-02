@@ -81,6 +81,14 @@ const technicalCoefficients = [
   [0.3, 0.2],
 ];
 
+function randomLinearSystem() {
+  const coefficients = Array.from({ length: 3 }, () =>
+    Array.from({ length: 3 }, () => Math.floor(Math.random() * 5) + 1),
+  );
+  const constants = Array.from({ length: 3 }, () => Math.floor(Math.random() * 16) + 5);
+  return { coefficients, constants };
+}
+
 function solveLeontief(d1: number, d2: number) {
   // X = (I - A)^-1 D; A segue a convenção coluna = setor produtor.
   const a = technicalCoefficients;
@@ -104,7 +112,10 @@ export function SlideVisual({ kind }: Props) {
   const [symbolic, setSymbolic] = useState(true);
   const [a, setA] = useState<Matrix>([[1, 3, 2], [2, 4, 1], [3, 1, 2]]);
   const [b, setB] = useState<Matrix>([[5, 6, 1], [7, 8, 2], [4, 3, 9]]);
-  const [matrixMode, setMatrixMode] = useState(false);
+  const [linearSystem, setLinearSystem] = useState({
+    coefficients: [[2, 1, 1], [1, 3, 2], [2, 1, 4]],
+    constants: [9, 13, 14],
+  });
   const [step, setStep] = useState(0);
   const [selectedCell, setSelectedCell] = useState<[number, number]>([0, 0]);
   const [demandAgriculture, setDemandAgriculture] = useState(80);
@@ -213,31 +224,50 @@ export function SlideVisual({ kind }: Props) {
     );
   }
   if (kind === "systems") {
+    const { coefficients, constants } = linearSystem;
+    const variables = ["x", "y", "z"];
+    const formatEquation = (row: number[], result: number) =>
+      `${row.map((value, index) => `${value < 0 ? "−" : index === 0 ? "" : "+"} ${Math.abs(value)}${variables[index]}`).join(" ")} = ${result}`;
+
     return (
       <div className={styles.panel}>
-        <h3>Sistema de equações lineares</h3>
-        {!matrixMode ? (
-          <div className={styles.equationBox}>
-            <p>2x + 3y = 8</p>
-            <p>4x − y = 5</p>
-            <small>Sistema de equações lineares original</small>
-          </div>
-        ) : (
-          <div className={styles.equationBox}>
-            <div className={styles.matrixNotation}>
-              <span>[ 2&nbsp; 3 ]</span><span>[ x ]</span><span>[ 8 ]</span>
-              <span>[ 4&nbsp; −1 ]</span><span>[ y ]</span><span>[ 5 ]</span>
-            </div>
-            <small>AX = B · coeficientes, incógnitas e termos independentes</small>
-          </div>
-        )}
-        <button className={styles.action} onClick={() => setMatrixMode((value) => !value)}>
-          Alternar para {matrixMode ? "sistema de equações" : "Matriz (AX = B)"}
-        </button>
-        <div className={styles.matrixExample}>
-          <small>Exemplo de matriz 3 × 3</small>
-          <div>{[[2, 1, 0], [1, 3, 2], [0, 2, 4]].flat().map((value, index) => <span key={index}>{value}</span>)}</div>
+        <h3>Sistema linear · três incógnitas</h3>
+        <div className={styles.systemEquations}>
+          <span className={styles.visualLabel}>SISTEMA DE EQUAÇÕES</span>
+          {coefficients.map((row, index) => (
+            <p key={index}>{formatEquation(row, constants[index])}</p>
+          ))}
         </div>
+        <div className={styles.systemMatrixBlock}>
+          <span className={styles.visualLabel}>FORMA MATRICIAL · A · X = B</span>
+          <div className={styles.systemMatrixEquation}>
+            <div className={styles.systemMatrix}>
+              {coefficients.flat().map((value, index) => <span key={index}>{value}</span>)}
+            </div>
+            <b>×</b>
+            <div className={styles.systemVector}>
+              {variables.map((value) => <span key={value}>{value}</span>)}
+            </div>
+            <b>=</b>
+            <div className={styles.systemVector}>
+              {constants.map((value, index) => <span key={index}>{value}</span>)}
+            </div>
+          </div>
+        </div>
+        <div className={styles.systemAugmented}>
+          <span className={styles.visualLabel}>MATRIZ AUMENTADA · [A | B]</span>
+          <div className={styles.augmentedMatrix}>
+            {coefficients.map((row, index) => (
+              <div key={index}>
+                {row.map((value, j) => <span key={j}>{value}</span>)}
+                <span className={styles.matrixDivider}>{constants[index]}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <button className={styles.action} onClick={() => setLinearSystem(randomLinearSystem())}>
+          Alterar matriz
+        </button>
       </div>
     );
   }
@@ -273,10 +303,12 @@ export function SlideVisual({ kind }: Props) {
               <p>{current.note}</p>
             </div>
             <div className={styles.stepActions}>
-              <button className={styles.action} onClick={() => setStep((value) => (value + 1) % gaussianSteps.length)}>
-                {step === gaussianSteps.length - 1 ? "Reiniciar exemplo" : "Próximo passo"}
+              <button className={styles.secondary} onClick={() => setStep((value) => Math.max(0, value - 1))} disabled={step === 0}>
+                Retroceder
               </button>
-              <button className={styles.secondary} onClick={() => setStep(0)}>Recomeçar</button>
+              <button className={styles.action} onClick={() => setStep((value) => Math.min(gaussianSteps.length - 1, value + 1))} disabled={step === gaussianSteps.length - 1}>
+                Avançar
+              </button>
             </div>
           </section>
         </div>
@@ -285,6 +317,12 @@ export function SlideVisual({ kind }: Props) {
   }
 
   const production = solveLeontief(demandAgriculture, demandIndustry);
+  const intermediateDemand = production
+    ? [
+        technicalCoefficients[0][0] * production[0] + technicalCoefficients[0][1] * production[1],
+        technicalCoefficients[1][0] * production[0] + technicalCoefficients[1][1] * production[1],
+      ]
+    : null;
 
   return (
     <div className={styles.panel}>
@@ -315,10 +353,29 @@ export function SlideVisual({ kind }: Props) {
           </label>
         </section>
       </div>
-      <div className={styles.leontiefFormula}>
-        <span>MODELO</span>
-        <strong>X = AX + D</strong>
-        <small>Equivalente a X = (I − A)⁻¹D</small>
+      <div className={styles.leontiefEquation}>
+        <span className={styles.visualLabel}>EQUAÇÃO DINÂMICA · X = AX + D</span>
+        <div className={styles.leontiefEquationFlow}>
+          <div className={styles.equationTerm}>
+            <small>PRODUÇÃO TOTAL (X)</small>
+            <strong>{production ? production.map((value) => value.toFixed(1)).join(" / ") : "—"}</strong>
+          </div>
+          <b>=</b>
+          <div className={styles.equationTerm}>
+            <small>PRODUÇÃO INTERMEDIÁRIA (AX)</small>
+            <strong>{intermediateDemand ? intermediateDemand.map((value) => value.toFixed(1)).join(" / ") : "—"}</strong>
+          </div>
+          <b>+</b>
+          <div className={styles.equationTerm}>
+            <small>DEMANDA FINAL (D)</small>
+            <strong>{demandAgriculture} / {demandIndustry}</strong>
+          </div>
+        </div>
+        <div className={styles.leontiefVectorEquation}>
+          <span>X</span><b>=</b>
+          <span>A × X</span><b>+</b><span>D</span>
+        </div>
+        <small className={styles.leontiefInverse}>X = (I − A)⁻¹D · os valores mudam conforme a demanda final.</small>
       </div>
       <div className={styles.productionResults}>
         <span className={styles.visualLabel}>PRODUÇÃO TOTAL NECESSÁRIA (X)</span>
