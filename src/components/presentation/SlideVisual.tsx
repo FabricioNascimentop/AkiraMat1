@@ -23,7 +23,7 @@ function MatrixGrid({
 }: {
   values: Matrix;
   symbolic?: boolean;
-  tone?: "neutral" | "matrixA" | "matrixB" | "result";
+  tone?: "neutral" | "matrixA" | "matrixB" | "matrixResult";
   highlightRow?: number;
   highlightColumn?: number;
   highlightCell?: [number, number];
@@ -167,7 +167,7 @@ export function SlideVisual({ kind }: Props) {
           <b className={styles.operator}>×</b>
           <div className={styles.matrixBox}><small>MATRIZ B · 3 × 3</small><MatrixGrid values={b} tone="matrixB" /></div>
           <b className={styles.operator}>=</b>
-          <div className={styles.matrixBox}><small>RESULTADO A × B</small><MatrixGrid values={product} tone="result" /></div>
+          <div className={styles.matrixBox}><small>RESULTADO A × B</small><MatrixGrid values={product} tone="matrixResult" /></div>
         </div>
         <button className={styles.action} onClick={() => { setA(randomMatrix()); setB(randomMatrix()); }}>Gerar novas matrizes</button>
       </div>
@@ -183,7 +183,7 @@ export function SlideVisual({ kind }: Props) {
           <b className={styles.operator}>×</b>
           <div className={styles.matrixBox}><small>MATRIZ B · COLUNA DESTACADA</small><MatrixGrid values={b} tone="matrixB" highlightColumn={selectedColumn} /></div>
           <b className={styles.operator}>=</b>
-          <div className={styles.matrixBox}><small>PRODUTO A × B</small><MatrixGrid values={product} tone="result" highlightCell={selectedCell} /></div>
+          <div className={styles.matrixBox}><small>PRODUTO A × B</small><MatrixGrid values={product} tone="matrixResult" highlightCell={selectedCell} /></div>
         </div>
         <div className={styles.cellPicker}>
           <span>Selecione um elemento do resultado:</span>
