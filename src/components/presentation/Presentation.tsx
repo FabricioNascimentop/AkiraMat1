@@ -41,8 +41,8 @@ export function Presentation({ slides }: { slides: Slide[] }) {
       {current.visual === "intro" ? (
         <section className={styles.intro}>
           <span className={styles.introPill}>{current.eyebrow}</span>
-          <h1>Desvendando a <em>Álgebra Linear</em></h1>
-          <p>{current.subtitle}</p>
+          <h1>Apresentação <em>Interativa</em></h1>
+          <p><strong>Álgebra linear + economia</strong><br />{current.subtitle}</p>
           <button className={styles.startButton} onClick={() => go(1)}>Iniciar Apresentação <ArrowRight size={17} /></button>
         </section>
       ) : (
