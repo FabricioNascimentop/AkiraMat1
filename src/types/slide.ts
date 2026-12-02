@@ -1,15 +1,11 @@
-export type SlideBlock =
-  | { type: "paragraph"; text: string }
-  | { type: "equation"; expression: string; explanation?: string }
-  | { type: "list"; items: string[] }
-  | { type: "callout"; title: string; text: string };
+export type VisualKind = "intro" | "dimension" | "addition" | "systems" | "gaussian" | "leontief";
 
 export interface Slide {
   id: string;
   eyebrow: string;
   title: string;
-  subtitle?: string;
-  accent?: string;
-  blocks: SlideBlock[];
-  visual?: "vectors" | "matrix" | "system" | "abstract";
+  subtitle: string;
+  question?: string;
+  section?: string;
+  visual: VisualKind;
 }
