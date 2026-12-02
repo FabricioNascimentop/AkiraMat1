@@ -62,6 +62,7 @@ export function SlideVisual({ kind }: Props) {
     <h3>Sistema de equações lineares</h3>
     {!matrixMode ? <div className={styles.equationBox}><p>2x + 3y = 8</p><p>4x − y = 5</p><small>Sistema de equações lineares original</small></div> : <div className={styles.equationBox}><div className={styles.matrixNotation}><span>[ 2&nbsp; 3 ]</span><span>[ x ]</span><span>[ 8 ]</span><span>[ 4&nbsp; −1 ]</span><span>[ y ]</span><span>[ 5 ]</span></div><small>AX = B · coeficientes, incógnitas e termos independentes</small></div>}
     <button className={styles.action} onClick={() => setMatrixMode((value) => !value)}>Alternar para {matrixMode ? "sistema de equações" : "Matriz (AX = B)"}</button>
+    <div className={styles.matrixExample}><small>Exemplo de matriz 3 × 3</small><div>{[[2, 1, 0], [1, 3, 2], [0, 2, 4]].flat().map((value, index) => <span key={index}>{value}</span>)}</div></div>
   </div>;
 
   if (kind === "gaussian") {
