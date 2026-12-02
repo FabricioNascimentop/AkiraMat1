@@ -1,4 +1,11 @@
-.presentation { min-height: 100svh; display: flex; flex-direction: column; padding: 0 clamp(22px, 5.5vw, 84px); background: #0b0d18; color: #f4f6fb; }
+.presentation {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding: 0 clamp(22px, 5.5vw, 84px);
+  background: #0b0d18;
+  color: #f4f6fb;
+}
 .fullscreen { position: fixed; inset: 0; z-index: 20; overflow-y: auto; }
 .topbar { height: 76px; flex: 0 0 76px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #20283a; }
 .brand { display: flex; align-items: center; gap: 11px; color: #f4f6fb; text-decoration: none; font: 700 12px monospace; letter-spacing: .14em; }
@@ -12,13 +19,20 @@
 .eyebrow, .contentLabel { color: #43bce9; font: 700 12px monospace; letter-spacing: .09em; }
 .chapterHeading h1 { margin: 7px 0 0; font-size: clamp(28px,3vw,38px); line-height: 1.1; letter-spacing: -.035em; }
 .sectionTag { padding: 5px 12px; border-radius: 20px; color: #c2ccdc; background: #202b40; font: 12px monospace; white-space: nowrap; }
-.chapterBody { display: grid; grid-template-columns: minmax(0,1fr) minmax(360px,1fr); align-items: center; gap: clamp(26px,5vw,58px); padding-top: 24px; }
-.copy { max-width: 580px; }
-.subtitle { margin: 9px 0 0; color: #c6cede; font-size: 16px; line-height: 1.55; }
-.callout { margin-top: 18px; padding: 17px 18px; border-left: 4px solid #42bce9; border-radius: 0 12px 12px 0; background: #132039; }
-.callout span { color: #43bce9; font-size: 13px; font-weight: 700; }
-.callout p { margin: 6px 0 0; color: #e0e6f0; font-size: 15px; font-style: italic; line-height: 1.5; }
-.art { min-width: 0; }
+
+/* Layout padrão: um terço para o texto e dois terços para o recurso visual. */
+.chapterBody { display: grid; grid-template-columns: minmax(230px, 1fr) minmax(0, 2fr); align-items: center; gap: clamp(24px,4vw,48px); padding-top: 24px; }
+.copy { min-width: 0; max-width: 430px; }
+.subtitle { margin: 9px 0 0; color: #c6cede; font-size: 15px; line-height: 1.6; }
+.callout { margin-top: 18px; padding: 15px 16px; border-left: 3px solid #42bce9; border-radius: 0 10px 10px 0; background: #132039; }
+.callout span { color: #43bce9; font-size: 11px; font-weight: 700; }
+.callout p { margin: 6px 0 0; color: #e0e6f0; font-size: 14px; font-style: italic; line-height: 1.5; }
+.art { min-width: 0; width: 100%; }
+
+/* Gauss ocupa toda a largura: a composição interna controla os três terços. */
+.gaussianBody { display: block; width: 100%; }
+.gaussianBody .art { width: 100%; }
+
 .controls { display: flex; align-items: center; gap: 24px; width: 100%; max-width: 1440px; margin: 0 auto; padding: 16px 0 18px; }
 .counter { min-width: 62px; color: #71809a; font: 12px monospace; }
 .counter strong { color: #46bce8; font-size: 16px; }
@@ -34,6 +48,22 @@
 .intro h1 em { color: #52b9ef; font-style: normal; background: linear-gradient(90deg,#42c3eb,#7660ee); background-clip: text; -webkit-text-fill-color: transparent; }
 .intro p { max-width: 680px; margin: 0; color: #9eabc1; font-size: clamp(15px,2vw,19px); line-height: 1.6; }
 .startButton { display: flex; align-items: center; gap: 10px; margin-top: 34px; padding: 14px 27px; border: 0; border-radius: 12px; color: #07101c; background: linear-gradient(100deg,#42bce9,#5948e8); font-weight: 700; cursor: pointer; }
-@media (max-width: 850px) { .chapterBody { grid-template-columns: 1fr; } .chapter { margin: 18px auto; } }
-@media (max-width: 520px) { .presentation { padding: 0 15px; } .topbar { height: 66px; flex-basis: 66px; } .topMeta { display: none; } .chapter { padding: 21px 17px; } .chapterHeading h1 { font-size: 27px; } .chapterBody { padding-top: 20px; } .subtitle { font-size: 14px; } .sectionTag { font-size: 10px; } .controls { gap: 12px; } }
-@media (prefers-reduced-motion: reduce) { .progress div { transition: none; } }
+@media (max-width: 850px) {
+  .chapterBody { grid-template-columns: 1fr; }
+  .copy { max-width: 720px; }
+  .chapter { margin: 18px auto; }
+}
+@media (max-width: 520px) {
+  .presentation { padding: 0 15px; }
+  .topbar { height: 66px; flex-basis: 66px; }
+  .topMeta { display: none; }
+  .chapter { padding: 21px 17px; }
+  .chapterHeading h1 { font-size: 27px; }
+  .chapterBody { padding-top: 20px; }
+  .subtitle { font-size: 14px; }
+  .sectionTag { font-size: 10px; }
+  .controls { gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .progress div { transition: none; }
+}

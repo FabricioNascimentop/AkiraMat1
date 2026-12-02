@@ -4,7 +4,6 @@
 .rangeRow label, .demandLabel { display: grid; gap: 9px; color: #9ba9bf; font-size: 12px; }
 .rangeRow b, .demandLabel b { color: #b56af3; }
 .rangeRow input, .demandLabel input { width: 100%; accent-color: #40b9e8; cursor: pointer; }
-.rangeRow label:nth-child(2) input { accent-color: #a44be9; }
 .result { margin-top: 17px; padding: 11px 13px; border: 1px solid #202d42; border-radius: 4px; background: #111a2d; color: #4cc99e; text-align: center; font: 13px monospace; }
 .dimensionGrid { display: grid; gap: 9px; margin: 22px 0 16px; }
 .dimensionGrid span { display: grid; place-items: center; min-height: 34px; border: 1px solid #34435b; border-radius: 4px; background: #111a2b; color: #54b9e9; font: 11px monospace; }
@@ -37,9 +36,83 @@
 .demandLabel { text-align: center; }
 .demandLabel b { color: #45c99b; }
 .panel > .result strong { color: #4cc99e; }
-@media (max-width: 520px) { .panel { padding: 16px; } .sumLayout { flex-wrap: wrap; justify-content: center; } .operator { padding: 0 2px; } .matrixBox { flex: 1 1 25%; } .rangeRow { gap: 12px; } }
-@media (prefers-reduced-motion: reduce) { .action { transition: none; } }
 .matrixExample { display: grid; justify-items: center; gap: 8px; margin-top: 15px; padding-top: 13px; border-top: 1px solid #202d42; }
 .matrixExample small { color: #91a0b8; font-size: 10px; }
 .matrixExample div { display: grid; grid-template-columns: repeat(3, 34px); gap: 4px; }
 .matrixExample span { display: grid; place-items: center; height: 29px; border: 1px solid #34435b; border-radius: 4px; background: #111a2b; color: #54b9e9; font: 12px monospace; }
+
+/* Multiplicação: seleção de célula e decomposição linha × coluna. */
+.cellPicker { display: grid; gap: 9px; margin-top: 17px; color: #91a0b8; font-size: 11px; }
+.cellPicker > div { display: flex; flex-wrap: wrap; gap: 7px; }
+.cellPicker button { padding: 8px 11px; border: 1px solid #2b3a52; border-radius: 5px; background: #111a2d; color: #b9c6da; font: 11px monospace; cursor: pointer; }
+.cellPicker .selectedCell { border-color: #45bce8; background: #17304a; color: #6bd2fa; }
+.calculation { display: grid; gap: 7px; margin-top: 12px; padding: 13px; border: 1px solid #263b50; border-radius: 6px; background: #101c30; text-align: center; }
+.calculation small, .visualLabel { color: #45bce8; font: 700 10px monospace; letter-spacing: .08em; }
+.calculation strong { color: #dce8f5; font: 13px monospace; line-height: 1.6; }
+.calculation p { margin: 0; color: #8293ac; font-size: 10px; }
+.panel > .stepNote { margin-top: 12px; }
+
+/* Eliminação gaussiana: duas metades superiores e explicação no terço inferior. */
+.gaussianLayout { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 13px; }
+.gaussianHalf { min-width: 0; min-height: 190px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 15px; padding: 18px; border: 1px solid #26344b; border-radius: 7px; background: #101a2d; }
+.gaussianEquations { display: grid; gap: 10px; width: 100%; }
+.gaussianEquations p { margin: 0; color: #e0e8f4; text-align: center; font: 14px/1.45 monospace; }
+.augmentedMatrix { display: grid; gap: 8px; padding: 12px 16px; border-left: 2px solid #60738e; border-right: 2px solid #60738e; }
+.augmentedMatrix > div { display: grid; grid-template-columns: 38px 38px 48px; gap: 7px; }
+.augmentedMatrix span { display: grid; place-items: center; min-height: 30px; border-radius: 4px; background: #202c40; color: #6bc9ef; font: 13px monospace; }
+.augmentedMatrix .matrixDivider { border-left: 1px solid #7d8ca2; color: #69d4a8; }
+.rowOperation { color: #b88af0; font: 11px monospace; }
+.gaussianExplanation { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 112px; padding: 17px 19px; border: 1px solid #26344b; border-left: 3px solid #42bce9; border-radius: 6px; background: #111c30; }
+.gaussianExplanation > div:first-child { max-width: 760px; }
+.gaussianExplanation h4 { margin: 6px 0; color: #e2eaf5; font-size: 14px; }
+.gaussianExplanation p { margin: 0; color: #9eacc1; font-size: 12px; line-height: 1.55; }
+.gaussianExplanation .stepActions { flex: 0 0 230px; margin: 0; }
+.gaussianExplanation .secondary { min-width: 94px; }
+
+/* Insumo-produto: coeficientes técnicos e demanda final interativa. */
+.leontiefIntro { display: grid; gap: 4px; margin: -5px 0 15px; color: #9eacc1; font-size: 11px; line-height: 1.5; }
+.leontiefIntro p { margin: 0; }
+.leontiefIntro b { color: #67c8ed; }
+.leontiefGrid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; }
+.coefficientSection, .demandSection { min-width: 0; padding: 14px; border: 1px solid #26344b; border-radius: 6px; background: #101a2d; }
+.coefficientMatrix { display: grid; grid-template-columns: 1.1fr repeat(2,1fr); gap: 5px; margin-top: 12px; text-align: center; }
+.coefficientMatrix > * { display: grid; place-items: center; min-height: 29px; padding: 4px; border-radius: 3px; background: #1b2940; color: #67c8ed; font: 11px monospace; }
+.coefficientMatrix b { background: transparent; color: #9cabc0; font: 10px sans-serif; }
+.coefficientMatrix span { color: #d4e4f1; }
+.matrixCaption { margin: 10px 0 0; color: #8392a9; font-size: 10px; line-height: 1.5; }
+.demandSection { display: grid; align-content: start; gap: 18px; }
+.demandSection label { display: grid; gap: 8px; color: #aab7ca; font-size: 11px; }
+.demandSection label b { color: #65d2a9; }
+.demandSection input { width: 100%; accent-color: #45bce8; }
+.leontiefFormula { display: flex; align-items: center; justify-content: center; gap: 15px; margin-top: 14px; padding: 12px; border: 1px solid #26344b; border-radius: 5px; background: #111d31; }
+.leontiefFormula span { color: #45bce8; font: 700 9px monospace; }
+.leontiefFormula strong { color: #e2ebf6; font: 16px monospace; }
+.leontiefFormula small { color: #93a3ba; font-size: 10px; }
+.productionResults { margin-top: 13px; padding: 13px; border: 1px solid #24433f; border-radius: 6px; background: #0e201f; }
+.productionResults > div { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.productionResults article { display: grid; gap: 5px; padding: 9px; border-radius: 4px; background: #142b2a; text-align: center; }
+.productionResults article small { color: #9bb8b1; font-size: 10px; }
+.productionResults article strong { color: #68d5aa; font: 16px monospace; }
+.productionResults > p { color: #e0ad83; font-size: 11px; }
+
+@media (max-width: 700px) {
+  .gaussianExplanation { align-items: stretch; flex-direction: column; gap: 12px; }
+  .gaussianExplanation .stepActions { flex-basis: auto; }
+  .leontiefGrid { grid-template-columns: 1fr; }
+  .leontiefFormula { flex-wrap: wrap; gap: 8px 12px; }
+}
+@media (max-width: 520px) {
+  .panel { padding: 16px; }
+  .sumLayout { flex-wrap: wrap; justify-content: center; }
+  .operator { padding: 0 2px; }
+  .matrixBox { flex: 1 1 25%; }
+  .rangeRow { gap: 12px; }
+  .gaussianLayout { grid-template-columns: 1fr; }
+  .gaussianExplanation { grid-column: auto; }
+  .gaussianHalf { min-height: 145px; }
+  .gaussianExplanation .stepActions { flex-direction: column; }
+  .productionResults > div { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .action { transition: none; }
+}

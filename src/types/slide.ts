@@ -1,4 +1,11 @@
-export type VisualKind = "intro" | "dimension" | "addition" | "systems" | "gaussian" | "leontief";
+export type VisualKind =
+  | "intro"
+  | "dimension"
+  | "addition"
+  | "multiplication"
+  | "systems"
+  | "gaussian"
+  | "leontief";
 
 export interface Slide {
   id: string;
