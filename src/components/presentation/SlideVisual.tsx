@@ -172,13 +172,21 @@ export function SlideVisual({ kind }: Props) {
   if (kind === "addition") {
     return (
       <div className={styles.panel}>
-        <h3>Operação entre matrizes · 3 × 3</h3>
+        <h3>Soma de matrizes · 3 × 3</h3>
         <div className={styles.matrixOperation}>
           <div className={styles.matrixBox}><small>MATRIZ A · 3 × 3</small><MatrixGrid values={a} tone="matrixA" /></div>
-          <b className={styles.operator}>×</b>
+          <b className={styles.operator}>+</b>
           <div className={styles.matrixBox}><small>MATRIZ B · 3 × 3</small><MatrixGrid values={b} tone="matrixB" /></div>
           <b className={styles.operator}>=</b>
-          <div className={styles.matrixBox}><small>RESULTADO A × B</small><MatrixGrid values={product} tone="matrixResult" /></div>
+          <div className={styles.matrixBox}><small>SOMA · A + B</small><MatrixGrid values={sum} tone="matrixResult" /></div>
+        </div>
+        <div className={styles.calculation}>
+          <small>SOMA ELEMENTO A ELEMENTO</small>
+          <strong className={styles.calculationTerms}>
+            <span><b className={styles.factorA}>aᵢⱼ</b><i> + </i><b className={styles.factorB}>bᵢⱼ</b></span>
+            <i> = </i><b className={styles.factorResult}>cᵢⱼ</b>
+          </strong>
+          <p>Somamos os elementos que ocupam a mesma posição nas duas matrizes.</p>
         </div>
         <button className={styles.action} onClick={() => { setA(randomMatrix()); setB(randomMatrix()); }}>Gerar novas matrizes</button>
       </div>

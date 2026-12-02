@@ -23,9 +23,9 @@ export const slides: Slide[] = [
   {
     id: "operacoes",
     eyebrow: "CAPÍTULO 2",
-    title: "Operações com Matrizes",
+    title: "Soma de Matrizes",
     section: "2.1",
-    // TEXTO EDITÁVEL MANUALMENTE: introdução à soma de matrizes.
+    // TEXTO EDITÁVEL MANUALMENTE: soma elemento a elemento.
     subtitle:
       "A soma de matrizes acontece elemento a elemento, desde que as duas matrizes tenham a mesma dimensão.",
     question: "Como combinar duas matrizes sem perder a posição de cada elemento?",
