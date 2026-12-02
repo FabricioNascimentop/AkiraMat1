@@ -2,58 +2,55 @@ import type { Slide } from "@/types/slide";
 
 export const slides: Slide[] = [
   {
-    id: "introducao",
-    eyebrow: "ÁLGEBRA LINEAR · 01",
-    title: "Pensar em espaços,\ntransformar dimensões.",
-    subtitle: "Uma introdução visual aos conceitos que estruturam a Álgebra Linear.",
-    visual: "abstract",
-    blocks: [
-      { type: "paragraph", text: "A Álgebra Linear estuda vetores, espaços vetoriais e transformações lineares. Ela oferece uma linguagem para descrever relações entre grandezas e problemas com muitas variáveis." },
-      { type: "callout", title: "Ideia central", text: "Em vez de observar números isolados, estudamos estruturas e as relações entre eles." }
-    ]
-  },
-  {
-    id: "vetores",
-    eyebrow: "FUNDAMENTOS · 02",
-    title: "Vetores: direção,\nsentido e magnitude.",
-    subtitle: "Um vetor representa uma quantidade que possui módulo e orientação.",
-    visual: "vectors",
-    blocks: [
-      { type: "equation", expression: "v = (x, y)", explanation: "No plano, um vetor pode ser representado por um par ordenado." },
-      { type: "list", items: ["Soma: combinamos deslocamentos.", "Multiplicação escalar: alteramos o comprimento e, se negativo, o sentido.", "Combinação linear: construímos vetores a partir de outros."] }
-    ]
+    id: "abertura",
+    eyebrow: "APRESENTAÇÃO INTERATIVA",
+    title: "Desvendando a Álgebra Linear",
+    subtitle: "Álgebra linear + economia. De estruturas matriciais fundamentais a modelos econômicos globais. Navegue pelos capítulos e explore as ferramentas interativas.",
+    visual: "intro"
   },
   {
     id: "matrizes",
-    eyebrow: "FERRAMENTAS · 03",
-    title: "Matrizes organizam\nrelações.",
-    subtitle: "Uma matriz é uma estrutura retangular de elementos organizada em linhas e colunas.",
-    visual: "matrix",
-    blocks: [
-      { type: "equation", expression: "A = [ aᵢⱼ ]", explanation: "Cada elemento ocupa uma posição definida por linha i e coluna j." },
-      { type: "callout", title: "Por que importa?", text: "Matrizes representam sistemas lineares, transformações geométricas, dados e modelos quantitativos." }
-    ]
+    eyebrow: "CAPÍTULO 1",
+    title: "Matrizes",
+    section: "1.1 & 1.2",
+    subtitle: "Conceito, elementos, linhas, colunas e dimensões (m × n).",
+    question: "Como representar vários números de maneira organizada?",
+    visual: "dimension"
+  },
+  {
+    id: "operacoes",
+    eyebrow: "CAPÍTULO 2",
+    title: "Operações com Matrizes",
+    section: "2.1 & 2.2",
+    subtitle: "Soma elementar, multiplicação matricial e inversão de matrizes.",
+    question: "Como operar matematicamente com essas estruturas?",
+    visual: "addition"
   },
   {
     id: "sistemas",
-    eyebrow: "APLICAÇÕES · 04",
-    title: "Sistemas lineares\ne suas soluções.",
-    subtitle: "Várias equações podem ser analisadas em conjunto para encontrar valores compatíveis.",
-    visual: "system",
-    blocks: [
-      { type: "equation", expression: "Ax = b", explanation: "A forma matricial reúne coeficientes, incógnitas e termos independentes." },
-      { type: "list", items: ["Uma solução: sistema possível e determinado.", "Infinitas soluções: equações dependentes.", "Nenhuma solução: condições incompatíveis."] }
-    ]
+    eyebrow: "CAPÍTULO 3",
+    title: "Sistemas Lineares",
+    section: "3.1 & 3.2",
+    subtitle: "Equações lineares e representação compacta em forma matricial (AX = B).",
+    question: "Como representar várias equações simultaneamente?",
+    visual: "systems"
   },
   {
-    id: "proximos-passos",
-    eyebrow: "CONTINUIDADE · 05",
-    title: "O próximo passo\né explorar conexões.",
-    subtitle: "A base construída aqui se expande para novas ideias e aplicações.",
-    visual: "abstract",
-    blocks: [
-      { type: "paragraph", text: "Espaços vetoriais, bases, dimensão, determinantes e autovalores aprofundam o estudo e conectam a Álgebra Linear a diferentes áreas." },
-      { type: "callout", title: "Aprendizagem modular", text: "Cada tópico pode se tornar uma nova sequência de slides, mantendo a mesma estrutura de navegação." }
-    ]
+    id: "gauss",
+    eyebrow: "CAPÍTULO 4",
+    title: "Eliminação Gaussiana",
+    section: "4.1",
+    subtitle: "Resolução de sistemas lineares por operações elementares, acompanhando cada transformação nas equações.",
+    question: "Como encontrar as incógnitas de um sistema de forma organizada?",
+    visual: "gaussian"
+  },
+  {
+    id: "leontief",
+    eyebrow: "CAPÍTULO 5",
+    title: "Matriz Insumo-Produto",
+    section: "5.1 & 5.2",
+    subtitle: "Coeficientes técnicos, modelo de Leontief (I − A)⁻¹ e aplicações macroeconômicas.",
+    question: "Como utilizar tudo isso para resolver um problema econômico?",
+    visual: "leontief"
   }
 ];
